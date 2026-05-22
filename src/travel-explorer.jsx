@@ -118,7 +118,7 @@ export default function App() {
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 40px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#e74c3c" }} />
-            <span style={{ fontFamily: "'Bebas Neue'", fontSize: 18, letterSpacing: "0.15em", color: "#e8e6e0" }}>XPLR</span>
+            <span style={{ fontFamily: "'Bebas Neue'", fontSize: 18, letterSpacing: "0.15em", color: "#e8e6e0" }}>Destination intelligence</span>
           </div>
           <div style={{ display: "flex", gap: "28px" }}>
             {REGIONS.filter(r => r !== "All").map(r => (
