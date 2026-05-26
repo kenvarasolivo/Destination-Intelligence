@@ -317,3 +317,9 @@ function toggleSelected(id){
 }
 
 render();
+
+window.setState = setState;
+window.toggleSelected = toggleSelected;
+window.setParam = setParam;
+window.startSliderDrag = startSliderDrag;
+window.endSliderDrag = endSliderDrag;
