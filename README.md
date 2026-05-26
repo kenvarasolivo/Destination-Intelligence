@@ -1,16 +1,86 @@
-# React + Vite
+# Destination Intelligence
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personalized travel destination recommendation engine. Enter your travel preferences and get an instantly ranked list of the world's best destinations matched to your style.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Live scoring** — destinations re-rank in real time as you move sliders
+- **Travel personas** — choose from five archetypes (Thrill Seeker, Culture Buff, Off-Grid, City Explorer, Luxury) that shift scoring weights automatically
+- **Fine-tune controls** — independent sliders for adventure level, cultural weight, crowd tolerance, and climate preference
+- **Multi-filter system** — narrow results by destination type (City, Island, Mountain, Coastal, Safari, Desert) and geographic region
+- **23 curated destinations** — a hand-picked dataset spanning Asia, Europe, the Americas, Africa, and beyond
+- **Featured card** — the top-ranked destination is highlighted with key stats and a full hero image
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer | Technology |
+|---|---|
+| Runtime | JavaScript (ES Modules) |
+| UI | React 19 |
+| Build & Dev server | Vite 8 |
+| Styling | CSS3, Google Fonts (Barlow, Playfair Display) |
+| Linting | ESLint 10 |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+No backend, no API keys, no environment variables — fully client-side.
+
+## Getting Started
+
+**Prerequisites:** Node.js 18+
+
+```bash
+# Install dependencies
+npm install
+
+# Start the dev server with HMR
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Available Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build optimised production bundle to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint across the project |
+
+## How the Scoring Works
+
+Each destination receives a match score between 10 and 99. The `score()` function in [app.js](app.js) computes a weighted difference between the user's slider values and the destination's properties:
+
+- **Adventure**, **culture**, **solitude**, and **climate** attributes are compared against user preferences
+- The active **travel persona** applies multipliers to specific attributes (e.g. *Thrill Seeker* amplifies the adventure delta)
+- **Budget** is factored in as a soft signal — lower-cost destinations get a slight boost when cost-sensitivity is high
+- The final score is clamped and normalised to the 10–99 range to keep the display readable
+
+The result is a ranked list that updates without any network round-trip.
+
+## Project Structure
+
+```
+Destination-Intelligence/
+├── index.html          # App entry point
+├── app.js              # All application logic, data, and scoring
+├── styles.css          # All styles and animations
+├── vite.config.js      # Vite configuration
+├── eslint.config.js    # ESLint configuration
+└── public/
+    ├── favicon.svg
+    └── icons.svg
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "add my feature"`
+4. Push to the branch: `git push origin feature/my-feature`
+5. Open a pull request
+
+## License
+
+MIT
