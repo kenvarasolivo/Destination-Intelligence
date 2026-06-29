@@ -54,6 +54,7 @@ function score(dest,params,moodId){
 let state={mood:"culture",region:"All",type:"All",selected:null,params:{adventure:50,culture:70,crowd:40,temp:60}};
 let renderTimeout=null;
 let sliderDragging=false;
+let mounted=false;
 
 function getScored(){
   return DESTINATIONS
@@ -95,42 +96,71 @@ function getHero(scored){
 function render(){
   const scored=getScored();
   const hero=getHero(scored);
+  const heroScore=hero?scored.find(s=>s.dest.id===hero.id)?.sc:null;
+  const intro=!mounted;
   const app=document.getElementById('app');
 
   app.innerHTML=`
   <div style="min-height:100vh;background:#f5f2eb">
 
-    <!-- HERO BANNER -->
-    <div style="position:relative;height:62vh;min-height:440px;overflow:hidden">
-      ${hero?`<img class="hero-img" src="${hero.img}" alt="${hero.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>`:''}
-      <!-- Dark overlay for contrast -->
-      <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,8,6,0.72) 0%,rgba(10,8,6,0.45) 50%,rgba(10,8,6,0.15) 100%)"></div>
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,#f5f2eb 0%,transparent 45%)"></div>
+    <!-- HERO -->
+    <header style="position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="hero-media">
+        ${hero?`<img class="hero-img" src="${hero.img}" alt="${hero.name}"/>`:''}
+      </div>
+      <div class="hero-scrim"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-fade-bottom"></div>
 
-      <!-- NAV ΓÇö white text on dark overlay -->
-      <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px 40px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div style="width:8px;height:8px;border-radius:50%;background:#e85d4a"></div>
-          <span style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;letter-spacing:0.04em;text-shadow:0 1px 4px rgba(0,0,0,0.4)">Destination Intelligence</span>
+      <!-- NAV -->
+      <nav style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:26px 48px">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:9px;height:9px;border-radius:50%;background:#e85d4a;box-shadow:0 0 12px rgba(232,93,74,0.85)"></div>
+          <span style="font-family:'Playfair Display',serif;font-size:16px;color:#fff;letter-spacing:0.04em;text-shadow:0 1px 6px rgba(0,0,0,0.5)">Destination Intelligence</span>
         </div>
-        <div style="display:flex;gap:24px">
+        <div style="display:flex;gap:26px">
           ${REGIONS.filter(r=>r!=="All").map(r=>`
-            <span onclick="setState('region','${r}')" class="nav-link" style="color:${state.region===r?'#f4a99a':'rgba(255,255,255,0.75)'};font-weight:${state.region===r?'600':'400'};border-bottom:1px solid ${state.region===r?'#f4a99a':'transparent'}">${r.toUpperCase()}</span>
+            <span onclick="setState('region','${r}')" class="nav-link" style="color:${state.region===r?'#f4a99a':'rgba(255,255,255,0.78)'};font-weight:${state.region===r?'600':'400'};border-bottom:1px solid ${state.region===r?'#f4a99a':'transparent'}">${r.toUpperCase()}</span>
           `).join('')}
         </div>
-        <span style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em">${scored.length} DESTINATIONS</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:0.08em">${scored.length} DESTINATIONS</span>
+      </nav>
+
+      <!-- HERO TEXT -->
+      <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 48px;max-width:780px">
+        <div class="${intro?'intro':''}" style="animation-delay:0.15s;font-size:11px;letter-spacing:0.32em;color:#f4a99a;margin-bottom:20px;font-weight:600">SUMMER 2026 TRAVEL</div>
+        <h1 class="${intro?'intro':''}" style="animation-delay:0.28s;font-family:'Playfair Display',serif;font-size:clamp(46px,7.5vw,94px);line-height:0.98;color:#fff;margin-bottom:24px;text-shadow:0 4px 32px rgba(0,0,0,0.45);font-weight:700">Find Your<br><span style="font-style:italic;color:#f4a99a">Perfect</span> Trip</h1>
+        <p class="${intro?'intro':''}" style="animation-delay:0.42s;font-size:16px;color:rgba(255,255,255,0.86);line-height:1.75;max-width:480px;font-weight:300;text-shadow:0 1px 10px rgba(0,0,0,0.4)">Top destinations ranked for your style — from picture-perfect beach getaways and outdoor adventures to culture-forward cities and hidden gems for those who venture further afield.</p>
+        <div class="${intro?'intro':''}" style="animation-delay:0.56s;margin-top:38px">
+          <button class="hero-btn" onclick="document.getElementById('tune').scrollIntoView({behavior:'smooth'})">Start planning  →</button>
+        </div>
       </div>
 
-      <!-- HERO TEXT ΓÇö on dark overlay, fully readable -->
-      <div style="position:absolute;bottom:80px;left:40px;max-width:560px">
-        <div style="font-size:10px;letter-spacing:0.22em;color:#e85d4a;margin-bottom:10px;font-weight:600">SUMMER 2026 TRAVEL</div>
-        <div style="font-family:'Playfair Display',serif;font-size:clamp(38px,5.5vw,68px);line-height:1.02;color:#fff;margin-bottom:16px;text-shadow:0 2px 16px rgba(0,0,0,0.3)">Find Your<br>Perfect Trip</div>
-        <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.7;max-width:440px;font-weight:300;text-shadow:0 1px 6px rgba(0,0,0,0.25)">Top destinations ranked for your style ΓÇö from picture-perfect beach getaways and outdoor adventures to culture-forward cities and hidden gems for those who venture further afield.</p>
+      <!-- FEATURED BADGE -->
+      ${hero?`
+      <div class="hero-featured ${intro?'intro':''}" style="animation-delay:0.7s">
+        <div style="font-size:9px;letter-spacing:0.2em;color:rgba(255,255,255,0.6);margin-bottom:8px">NOW SHOWING</div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;line-height:1">${hero.name}</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.62);margin-top:4px">${hero.country} · ${hero.type}</div>
+          </div>
+          <div style="text-align:right;padding-left:16px;border-left:1px solid rgba(255,255,255,0.18)">
+            <div style="font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1">${heroScore ?? ''}</div>
+            <div style="font-size:9px;letter-spacing:0.14em;color:rgba(255,255,255,0.55);margin-top:2px">MATCH</div>
+          </div>
+        </div>
+      </div>`:''}
+
+      <!-- SCROLL CUE -->
+      <div class="scroll-cue ${intro?'intro':''}" style="animation-delay:0.95s">
+        <span style="font-size:9px;letter-spacing:0.22em;color:rgba(255,255,255,0.65)">SCROLL</span>
+        <span class="chev"></span>
       </div>
-    </div>
+    </header>
 
     <!-- CONTROLS SECTION -->
-    <div style="background:#fff;border-top:1px solid #e8e4da;border-bottom:1px solid #e8e4da;padding:40px">
+    <div id="tune" style="background:#fff;border-top:1px solid #e8e4da;border-bottom:1px solid #e8e4da;padding:40px;scroll-margin-top:0">
       <div style="max-width:900px;margin:0 auto">
         <div style="font-size:10px;color:#aaa;letter-spacing:0.16em;margin-bottom:24px;font-weight:500">// TUNE YOUR PREFERENCES</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
@@ -264,6 +294,7 @@ function render(){
   </div>
   `;
 
+  mounted=true;
   updateSliderStyles();
 }
 

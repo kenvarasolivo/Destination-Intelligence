@@ -18,7 +18,7 @@ A personalized travel destination recommendation engine. Enter your travel prefe
 | Layer | Technology |
 |---|---|
 | Runtime | JavaScript (ES Modules) |
-| UI | React 19 |
+| UI | Vanilla JS — direct DOM rendering (no framework) |
 | Build & Dev server | Vite 8 |
 | Styling | CSS3, Google Fonts (Barlow, Playfair Display) |
 | Linting | ESLint 10 |
@@ -30,14 +30,17 @@ No backend, no API keys, no environment variables — fully client-side.
 **Prerequisites:** Node.js 18+
 
 ```bash
-# Install dependencies
+# 1. Install dependencies — REQUIRED before the first run.
+#    Skipping this is the usual cause of "vite is not recognized" / npm run dev failing.
 npm install
 
-# Start the dev server with HMR
+# 2. Start the dev server with HMR
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Then open the URL Vite prints in the terminal — usually [http://localhost:5173](http://localhost:5173).
+
+> **Note:** If port 5173 is already in use, Vite automatically falls back to the next free port (5174, 5175, …) and prints the actual address. Use the URL shown in your terminal, not a hardcoded one.
 
 ## Available Scripts
 
